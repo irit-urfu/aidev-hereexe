@@ -1,0 +1,58 @@
+--- red ---
+  Start time: 2026-12-16 19:04:18Z
+list ms [4,93, 3,01, 2,58, 2,56, 4,65, 3,55, 2,73, 2,73, 2,86, 2,78, 2,58, 3,42, 2,77, 2,78, 2,7, 2,56, 2,39, 2,96, 2,6, 2,4] p95=4,65
+1) Failed : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.PreviewBeforeOpeningAfterLogin("walk",12,2,4)
+2) Failed : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.PreviewBeforeOpeningAfterLogin("car",5,4,3)
+3) Failed : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.PreviewCanBeRetriedAfterReadFailure
+4) Failed : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.PreviewHidesOtherOwnersRoutesAndMissingIds
+5) Failed : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.PreviewIncludesEveryDayEvenWhenEmpty(1)
+6) Failed : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.PreviewIncludesEveryDayEvenWhenEmpty(3)
+7) Failed : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.PreviewIncludesEveryDayEvenWhenEmpty(14)
+8) Failed : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.PreviewLeavesEditorCancelAndEventsIntact
+9) Failed : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.PreviewReadsOnlyCommittedChangesFromAnotherTab
+  Overall result: Failed
+  Test Count: 64, Passed: 55, Failed: 9, Warnings: 0, Inconclusive: 0, Skipped: 0
+    Failed Tests - Failures: 9, Errors: 0, Invalid: 0
+  Start time: 2026-12-16 19:04:19Z
+Ошибка Нет кнопки Кратко
+
+--- green ---
+  Start time: 2026-12-16 19:05:32Z
+list ms [4,67, 2,4, 10,24, 2,63, 1,99, 1,89, 2,77, 3,09, 2,72, 2,13, 1,91, 1,9, 1,88, 2,03, 2,97, 2,72, 2,79, 2,83, 2,44, 1,97] p95=4,67
+  Overall result: Passed
+  Test Count: 64, Passed: 64, Failed: 0, Warnings: 0, Inconclusive: 0, Skipped: 0
+  Start time: 2026-12-16 19:05:33Z
+
+--- return-js-red ---
+playwright._impl._errors.Error: Page.evaluate: Error: Нет возврата к правкам после предпросмотра
+
+--- return-js-green ---
+Предпросмотр другого маршрута, продолжение правок и отмена OK
+
+--- final ---
+  Start time: 2026-12-16 19:10:44Z
+list ms [4,12, 2,44, 2,67, 2,26, 2,82, 2,35, 1,96, 1,92, 2, 2,75, 2,51, 2,31, 2,21, 1,93, 1,9, 1,97, 2,91, 2,38, 2,34, 2,23] p95=2,91
+  Overall result: Passed
+  Test Count: 64, Passed: 64, Failed: 0, Warnings: 0, Inconclusive: 0, Skipped: 0
+  Start time: 2026-12-16 19:10:45Z
+
+--- mutation-order ---
+1) Failed : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.PreviewBeforeOpeningAfterLogin("walk",12,2,4)
+2) Failed : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.PreviewBeforeOpeningAfterLogin("car",5,4,3)
+3) Failed : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.PreviewReadsOnlyCommittedChangesFromAnotherTab
+  Overall result: Failed
+  Test Count: 10, Passed: 7, Failed: 3, Warnings: 0, Inconclusive: 0, Skipped: 0
+    Failed Tests - Failures: 3, Errors: 0, Invalid: 0
+
+--- mutation-minutes ---
+1) Failed : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.PreviewBeforeOpeningAfterLogin("walk",12,2,4)
+2) Failed : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.PreviewBeforeOpeningAfterLogin("car",5,4,3)
+  Overall result: Failed
+  Test Count: 10, Passed: 8, Failed: 2, Warnings: 0, Inconclusive: 0, Skipped: 0
+    Failed Tests - Failures: 2, Errors: 0, Invalid: 0
+
+--- mutation-event ---
+1) Failed : TravelItineraryPlanner.Backend.Tests.AuthHttpTests.PreviewLeavesEditorCancelAndEventsIntact
+  Overall result: Failed
+  Test Count: 10, Passed: 9, Failed: 1, Warnings: 0, Inconclusive: 0, Skipped: 0
+    Failed Tests - Failures: 1, Errors: 0, Invalid: 0
