@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:17-alpine
+    image: ${LETSGO_DB_IMAGE:-postgres:17-alpine}
     environment:
       POSTGRES_DB: ${LETSGO_DB_NAME:-lets_go}
       POSTGRES_USER: ${LETSGO_DB_USER:-lets_go}

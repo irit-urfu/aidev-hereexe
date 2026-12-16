@@ -14,6 +14,11 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.staticfiles",
     "users.apps.UsersConfig",
+    "saving.apps.SavingConfig",
+    "trips.apps.TripsConfig",
+    "itinerary.apps.ItineraryConfig",
+    "finance.apps.FinanceConfig",
+    "viewer.apps.ViewerConfig",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -43,6 +48,9 @@ DATABASES = {
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 LANGUAGE_CODE = "ru"
 STATIC_URL = "/static/"
+STATICFILES_DIRS = [BASE_DIR / "static"]
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 CSRF_FAILURE_VIEW = "users.views.csrf_failure"
+DEMO_LOGIN_ENABLED = os.environ.get("LETSGO_DEMO_LOGIN") == "1"
+DEMO_USER_EMAIL = os.environ.get("LETSGO_DEMO_EMAIL", "demo@letsgo.local")

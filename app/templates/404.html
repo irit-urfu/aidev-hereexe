@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Поездка не найдена — Let's Go{% endblock %}
+{% block body_class %}page-app{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'users/access.css' %}?v=9">
+{% endblock %}
+
+{% block content %}
+<div class="app-shell">
+    <header class="frosted-nav">
+        <div class="frosted-nav__inner">
+            <a class="brand-link" href="/">{% include "users/brand.html" %}</a>
+            <div class="header-tools">
+                <a class="action-outline-btn" href="/trips/">К моим поездкам</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-container app-container--narrow">
+        <main class="terminal-card terminal-card--form">
+            <div class="boarding-card__eyebrow">
+                <span class="boarding-meta__badge">404</span>
+                <span class="boarding-meta__route">СТРАНИЦА НЕ НАЙДЕНА</span>
+            </div>
+            <div class="form-card__head">
+                <h1 class="auth-title">Поездка не найдена</h1>
+                <p class="form-card__subtitle">Запрошенная страница отсутствует или недоступна.</p>
+            </div>
+            <div class="form-actions">
+                <a class="pill-cta pill-cta--violet pill-cta--sm" href="/trips/">К моим поездкам</a>
+            </div>
+        </main>
+    </div>
+
+    {% include "users/footer.html" %}
+</div>
+{% endblock %}

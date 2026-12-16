@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Изменить бюджет — Let's Go{% endblock %}
+{% block body_class %}page-app{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'users/access.css' %}?v=9">
+{% endblock %}
+
+{% block content %}
+<div class="app-shell">
+    <header class="frosted-nav">
+        <div class="frosted-nav__inner">
+            <a class="brand-link" href="/">{% include "users/brand.html" %}</a>
+            <div class="header-tools">
+                <a class="action-outline-btn" href="{{ cancel_url }}">← К поездке</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-container app-container--narrow">
+        <main class="terminal-card terminal-card--form">
+            <div class="boarding-card__eyebrow">
+                <span class="boarding-meta__badge">ФИНАНСЫ</span>
+                <span class="boarding-meta__route">ЛИМИТ БЮДЖЕТА</span>
+            </div>
+            <div class="form-card__head">
+                <h1 class="auth-title">Изменить бюджет</h1>
+                <p class="form-card__subtitle">Общий лимит расходов по поездке с предварительным расчётом остатка</p>
+            </div>
+
+            <form id="budget-form" data-submit-url="{{ submit_url }}" data-cancel-url="{{ cancel_url }}" data-spent-kop="{{ spent_kop }}" novalidate>
+                {% csrf_token %}
+                <div class="field-group">
+                    <label class="field-label" for="id_budget">Общий бюджет, ₽</label>
+                    <input class="field-input" id="id_budget" name="budgetRub" type="text" inputmode="decimal" value="{{ budget_rub }}" placeholder="100000">
+                    <p class="field-error" data-error-for="budgetKop"></p>
+                </div>
+
+                <div class="budget-meta-box">
+                    <p>Текущие расходы: <strong id="current-spent-label">0,00 ₽</strong></p>
+                    <p id="preliminary-row" hidden>Предварительный остаток: <strong id="preliminary-remaining"></strong></p>
+                </div>
+
+                <p class="form-banner form-banner--error" id="budget-over-warning" hidden></p>
+                <p class="form-banner form-banner--error" id="form-status" hidden></p>
+
+                <div class="form-actions">
+                    <button class="pill-cta pill-cta--violet pill-cta--sm" id="budget-submit" type="submit">Сохранить</button>
+                    <button class="secondary-button" id="budget-clear" type="button">Убрать бюджет</button>
+                    <button class="secondary-button" id="budget-cancel" type="button">Отмена</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    {% include "partials/unsaved_changes_dialog.html" %}
+    {% include "users/footer.html" %}
+</div>
+<script type="module" src="{% static 'users/access.js' %}?v=6"></script>
+<script type="module" src="{% static 'finance/budget_form.js' %}?v=5"></script>
+{% endblock %}

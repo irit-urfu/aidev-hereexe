@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Let's Go — Планировщик путешествий{% endblock %}
+{% block body_class %}page-landing{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'users/access.css' %}?v=9">
+<script type="module" src="{% static 'users/access.js' %}?v=6"></script>
+{% endblock %}
+
+{% block content %}
+<div class="landing-viewport">
+    <div class="landing-backdrop" aria-hidden="true">
+        <img class="landing-backdrop__sky" src="{% static 'users/twilight-sky.jpg' %}" alt="">
+        <div class="landing-backdrop__vignette"></div>
+        <div class="landing-backdrop__beacon"></div>
+    </div>
+
+    <header class="frosted-nav">
+        <div class="frosted-nav__inner">
+            <a class="brand-link" href="/">{% include "users/brand.html" %}</a>
+
+            <div class="frosted-nav__meta" aria-hidden="true">
+                <span>МАРШРУТЫ</span>
+                <span class="frosted-nav__sep">/</span>
+                <span>ЧАСОВЫЕ ПОЯСА</span>
+                <span class="frosted-nav__sep">/</span>
+                <span>БЮДЖЕТ</span>
+            </div>
+
+            <div class="frosted-nav__actions">
+                {% if is_authenticated %}
+                <a class="action-outline-btn" href="{% url 'trips-page' %}">Мои поездки</a>
+                {% else %}
+                <a class="action-outline-btn" href="{% url 'register-page' %}">Регистрация</a>
+                <a class="action-outline-btn" href="{% url 'login-page' %}">Войти</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main class="landing-stage">
+        <div class="landing-centerpiece">
+            <div class="landing-wordmark">
+                <span class="landing-eyebrow">ПЛАНИРОВЩИК ПУТЕШЕСТВИЙ</span>
+                <h1 class="landing-title">Let's Go</h1>
+            </div>
+
+            <div class="landing-plane-layer" aria-hidden="true">
+                <img class="landing-plane" src="{% static 'users/hero-plane.png' %}" alt="">
+            </div>
+        </div>
+
+        <section class="landing-dock" aria-label="Начало работы">
+            {% csrf_token %}
+            <div class="landing-dock__barcode" aria-hidden="true"></div>
+
+            <div class="landing-dock__info">
+                <div class="boarding-meta">
+                    <span class="boarding-meta__badge">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+                        </svg>
+                        ПОСАДОЧНЫЙ ТАЛОН
+                    </span>
+                    <span class="boarding-meta__route">ИДЕЯ <span aria-hidden="true">→</span> МАРШРУТ</span>
+                </div>
+                <p class="landing-dock__copy">Маршруты, время и бюджет — в одном месте</p>
+                <p class="landing-dock__error" data-demo-status role="alert" hidden></p>
+            </div>
+
+            <div class="landing-dock__actions">
+                <a class="pill-cta pill-cta--violet" href="{% url 'register-page' %}">
+                    <span>Начать своё путешествие</span>
+                    <span class="pill-cta__arrow" aria-hidden="true">→</span>
+                </a>
+                {% if demo_login_enabled %}
+                <button class="pill-cta pill-cta--ghost" type="button" data-demo-login data-demo-url="{% url 'demo-login' %}">
+                    <span data-demo-label>Пропустить регистрацию</span>
+                </button>
+                {% endif %}
+            </div>
+        </section>
+    </main>
+
+    {% include "users/footer.html" %}
+</div>
+{% endblock %}

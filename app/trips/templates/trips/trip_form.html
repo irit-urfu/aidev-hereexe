@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ page_title }} — Let's Go{% endblock %}
+{% block body_class %}page-app{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'users/access.css' %}?v=9">
+{% endblock %}
+
+{% block content %}
+<div class="app-shell">
+    <header class="frosted-nav">
+        <div class="frosted-nav__inner">
+            <a class="brand-link" href="/">{% include "users/brand.html" %}</a>
+            <div class="header-tools">
+                <a class="action-outline-btn" href="{{ cancel_url }}">← Назад</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-container app-container--narrow">
+        <main class="terminal-card terminal-card--form">
+            <div class="boarding-card__eyebrow">
+                <span class="boarding-meta__badge">ПОЕЗДКА</span>
+                <span class="boarding-meta__route">ПАРАМЕТРЫ МАРШРУТА</span>
+            </div>
+            <div class="form-card__head">
+                <h1 class="auth-title">{{ page_title }}</h1>
+                <p class="form-card__subtitle">Укажите даты, описание и ориентировочный бюджет путешествия</p>
+            </div>
+
+            <form id="trip-form" data-mode="{{ mode }}" data-submit-url="{{ submit_url }}" data-submit-method="{{ submit_method }}" data-cancel-url="{{ cancel_url }}" data-warnings-url="{{ warnings_url|default:'' }}" novalidate>
+                {% csrf_token %}
+                <div class="field-group">
+                    <label class="field-label" for="id_title">Название</label>
+                    <input class="field-input" id="id_title" name="title" type="text" maxlength="100" value="{{ trip.title|default:'' }}" placeholder="Например, Лондон или Цюрих" required>
+                    <p class="field-error" data-error-for="title"></p>
+                </div>
+
+                <div class="field-row">
+                    <div class="field-group">
+                        <label class="field-label" for="id_start_date">Дата начала</label>
+                        <input class="field-input" id="id_start_date" name="startDate" type="date" value="{{ trip.start_date|date:'Y-m-d'|default:'' }}" required>
+                        <p class="field-hint">Можно указать дату в прошлом</p>
+                        <p class="field-error" data-error-for="startDate"></p>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="id_end_date">Дата окончания</label>
+                        <input class="field-input" id="id_end_date" name="endDate" type="date" value="{{ trip.end_date|date:'Y-m-d'|default:'' }}" required>
+                        <p class="field-error" data-error-for="endDate"></p>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="id_description">Описание (необязательно)</label>
+                    <textarea class="field-input" id="id_description" name="description" rows="3" maxlength="5000" placeholder="Коротко о целях поездки и планах">{{ trip.description|default:'' }}</textarea>
+                    <p class="field-error" data-error-for="description"></p>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="id_budget">Общий бюджет, ₽ (необязательно)</label>
+                    <input class="field-input" id="id_budget" name="budgetRub" type="text" inputmode="decimal" value="{{ budget_rub|default:'' }}" placeholder="100000">
+                    <p class="field-hint">Если бюджет не задан, остаток не рассчитывается</p>
+                    <p class="field-error" data-error-for="budgetKop"></p>
+                </div>
+
+                <div class="form-banner form-banner--warn" id="period-warnings" hidden></div>
+                <div class="form-banner form-banner--error" id="form-status" hidden></div>
+
+                <div class="form-actions">
+                    <button class="pill-cta pill-cta--violet pill-cta--sm" id="trip-submit" type="submit">Сохранить</button>
+                    <button class="secondary-button" id="trip-cancel" type="button">Отмена</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    {% include "partials/unsaved_changes_dialog.html" %}
+    {% include "users/footer.html" %}
+</div>
+<script type="module" src="{% static 'users/access.js' %}?v=6"></script>
+<script type="module" src="{% static 'trips/trip_form.js' %}?v=5"></script>
+{% endblock %}

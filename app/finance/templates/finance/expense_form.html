@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ page_title }} — Let's Go{% endblock %}
+{% block body_class %}page-app{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'users/access.css' %}?v=9">
+{% endblock %}
+
+{% block content %}
+<div class="app-shell">
+    <header class="frosted-nav">
+        <div class="frosted-nav__inner">
+            <a class="brand-link" href="/">{% include "users/brand.html" %}</a>
+            <div class="header-tools">
+                <a class="action-outline-btn" href="{{ cancel_url }}">← К поездке</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-container app-container--narrow">
+        <main class="terminal-card terminal-card--form">
+            <div class="boarding-card__eyebrow">
+                <span class="boarding-meta__badge">ФИНАНСЫ</span>
+                <span class="boarding-meta__route">ЗАПИСЬ РАСХОДА</span>
+            </div>
+            <div class="form-card__head">
+                <h1 class="auth-title">{{ page_title }}</h1>
+                <p class="form-card__subtitle">Запись сразу обновит общую сумму расходов и остаток бюджета</p>
+            </div>
+
+            <form id="expense-form" data-submit-url="{{ submit_url }}" data-submit-method="{{ submit_method }}" data-cancel-url="{{ cancel_url }}" data-budget-kop="{{ budget_kop }}" data-spent-kop="{{ spent_kop }}" data-original-amount-kop="{{ original_amount_kop }}" novalidate>
+                {% csrf_token %}
+                <div class="field-group">
+                    <label class="field-label" for="id_title">Название</label>
+                    <input class="field-input" id="id_title" name="title" type="text" maxlength="200" value="{{ expense.title|default:'' }}" placeholder="Например, Отель или Авиабилеты" required>
+                    <p class="field-error" data-error-for="title"></p>
+                </div>
+
+                <div class="field-row">
+                    <div class="field-group">
+                        <label class="field-label" for="id_amount">Сумма, ₽</label>
+                        <input class="field-input" id="id_amount" name="amountRub" type="text" inputmode="decimal" value="{{ amount_rub|default:'' }}" placeholder="12000" required>
+                        <p class="field-error" data-error-for="amountKop"></p>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="id_category">Категория</label>
+                        <select class="field-input" id="id_category" name="category">
+                            {% for key, label in categories %}
+                            <option value="{{ key }}" {% if expense and expense.category == key %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                        <p class="field-error" data-error-for="category"></p>
+                    </div>
+                </div>
+
+                <p class="form-banner form-banner--warn" id="expense-overbudget-warning" hidden></p>
+                <p class="form-banner form-banner--error" id="form-status" hidden></p>
+
+                <div class="form-actions">
+                    <button class="pill-cta pill-cta--violet pill-cta--sm" id="expense-submit" type="submit">Сохранить</button>
+                    <button class="secondary-button" id="expense-cancel" type="button">Отмена</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    {% include "partials/unsaved_changes_dialog.html" %}
+    {% include "users/footer.html" %}
+</div>
+<script type="module" src="{% static 'users/access.js' %}?v=6"></script>
+<script type="module" src="{% static 'finance/expense_form.js' %}?v=5"></script>
+{% endblock %}

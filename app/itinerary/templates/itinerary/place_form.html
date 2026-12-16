@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ page_title }} — Let's Go{% endblock %}
+{% block body_class %}page-app{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'users/access.css' %}?v=9">
+{% endblock %}
+
+{% block content %}
+<div class="app-shell">
+    <header class="frosted-nav">
+        <div class="frosted-nav__inner">
+            <a class="brand-link" href="/">{% include "users/brand.html" %}</a>
+            <div class="header-tools">
+                <a class="action-outline-btn" href="{{ cancel_url }}">← К поездке</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-container app-container--narrow">
+        <main class="terminal-card terminal-card--form">
+            <div class="boarding-card__eyebrow">
+                <span class="boarding-meta__badge">ТОЧКА МАРШРУТА</span>
+                <span class="boarding-meta__route">ДВА ЧАСОВЫХ ПОЯСА</span>
+            </div>
+            <div class="form-card__head">
+                <h1 class="auth-title">{{ page_title }}</h1>
+                <p class="form-card__subtitle">Время автоматически пересчитается в ваш часовой пояс</p>
+            </div>
+
+            <form id="place-form" data-submit-url="{{ submit_url }}" data-submit-method="{{ submit_method }}" data-preview-url="{{ preview_url }}" data-cancel-url="{{ cancel_url }}" data-place-id="{{ place.pk|default:'' }}" novalidate>
+                {% csrf_token %}
+                <div class="field-group">
+                    <label class="field-label" for="id_title">Название</label>
+                    <input class="field-input" id="id_title" name="title" type="text" maxlength="200" value="{{ place.title|default:'' }}" placeholder="Например, Британский музей" required>
+                    <p class="field-error" data-error-for="title"></p>
+                </div>
+
+                <div class="field-row">
+                    <div class="field-group">
+                        <label class="field-label" for="id_date">Дата посещения</label>
+                        <input class="field-input" id="id_date" name="date" type="date" value="{{ place.local_date|date:'Y-m-d'|default:trip.start_date|date:'Y-m-d' }}" required>
+                        <p class="field-error" data-error-for="date"></p>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="id_timezone">Местный часовой пояс</label>
+                        <select class="field-input" id="id_timezone" name="timeZone">
+                            {% for tz in timezones %}
+                            <option value="{{ tz }}" {% if place and place.timezone == tz or not place and tz == default_tz %}selected{% endif %}>{{ tz }}</option>
+                            {% endfor %}
+                        </select>
+                        <p class="field-error" data-error-for="timeZone"></p>
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field-group">
+                        <label class="field-label" for="id_start_time">Время начала</label>
+                        <input class="field-input" id="id_start_time" name="startTime" type="time" value="{{ place.local_start_time|time:'H:i'|default:'' }}" required>
+                        <p class="field-hint">Укажите местное время места</p>
+                        <p class="field-error" data-error-for="startTime"></p>
+                        <div id="start-offset-options" hidden></div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="id_end_time">Время окончания (необязательно)</label>
+                        <input class="field-input" id="id_end_time" name="endTime" type="time" value="{{ place.local_end_time|time:'H:i'|default:'' }}">
+                        <p class="field-error" data-error-for="endTime"></p>
+                        <div id="end-offset-options" hidden></div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="id_description">Описание (необязательно)</label>
+                    <textarea class="field-input" id="id_description" name="description" rows="3" maxlength="5000" placeholder="Адрес, заметки, билеты">{{ place.description|default:'' }}</textarea>
+                    <p class="field-error" data-error-for="description"></p>
+                </div>
+
+                <div class="form-banner form-banner--warn" id="place-preview-banner" hidden></div>
+                <div class="form-banner form-banner--error" id="form-status" hidden></div>
+
+                <div class="form-actions">
+                    <button class="pill-cta pill-cta--violet pill-cta--sm" id="place-submit" type="submit">Сохранить</button>
+                    <button class="secondary-button" id="place-cancel" type="button">Отмена</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    {% include "partials/unsaved_changes_dialog.html" %}
+    {% include "users/footer.html" %}
+</div>
+<script type="module" src="{% static 'users/access.js' %}?v=6"></script>
+<script type="module" src="{% static 'itinerary/place_form.js' %}?v=5"></script>
+{% endblock %}
