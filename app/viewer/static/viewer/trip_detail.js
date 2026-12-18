@@ -435,6 +435,13 @@ if (root) {
             return;
         }
 
+        if (activeCategoryFilter !== "all") {
+            const totalKop = filtered.reduce((sum, exp) => sum + BigInt(exp.amountKop), 0n);
+            const total = document.createElement("p");
+            total.textContent = `Итого по категории: ${formatRubles(totalKop)}`;
+            container.appendChild(total);
+        }
+
         for (const exp of filtered) {
             const card = document.createElement("article");
             card.className = "expense-item";
