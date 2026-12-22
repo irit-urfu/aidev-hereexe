@@ -107,6 +107,7 @@ def trip_detail(actor_id: UUID, trip_id: UUID, viewer_tz: ZoneInfo) -> dict:
             "remainingKop": snap["remainingKop"],
             "overKop": snap["overKop"],
             "description": trip.description,
+            "manualOrder": bool(trip.manual_order),
             "places": places,
             "expenses": snap["expenses"],
         }

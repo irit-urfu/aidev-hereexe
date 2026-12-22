@@ -359,3 +359,11 @@ def move_place(actor_id: UUID, trip_id: UUID, place_id: UUID, direction: str) ->
         p.position = pos
         p.save(update_fields=["position"])
     return place_id
+
+
+def reset_places_order(actor_id: UUID, trip_id: UUID) -> UUID:
+    ref = require_owned_trip(actor_id, trip_id, for_write=True)
+    list(Place.objects.select_for_update().filter(trip_id=ref.id).order_by("id"))
+    Trip.objects.filter(pk=ref.id).update(manual_order=False)
+    Place.objects.filter(trip_id=ref.id).update(position=None)
+    return ref.id

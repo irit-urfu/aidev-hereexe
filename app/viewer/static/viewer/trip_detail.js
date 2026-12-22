@@ -48,6 +48,7 @@ if (root) {
 
     const detailStatus = document.getElementById("detail-status");
     const detailLoading = document.getElementById("detail-loading");
+    const resetOrderBtn = document.getElementById("reset-order-btn");
     const actionDialog = document.getElementById("action-dialog");
     const actionDialogTitle = document.getElementById("action-dialog-title");
     const actionDialogText = document.getElementById("action-dialog-text");
@@ -560,6 +561,9 @@ if (root) {
                 overBanner.textContent = "";
             }
             allExpenses = detail.expenses || [];
+            if (resetOrderBtn) {
+                resetOrderBtn.hidden = !Boolean(detail.manualOrder);
+            }
             renderPlaces(detail.places);
             renderExpenses(allExpenses);
         } catch {
@@ -569,6 +573,17 @@ if (root) {
                 detailLoading.hidden = true;
             }
         }
+    }
+
+    if (resetOrderBtn) {
+        resetOrderBtn.addEventListener("click", async () => {
+            resetOrderBtn.disabled = true;
+            try {
+                await sendAction(`/api/v1/trips/${tripId}/places/reset-order`, "POST", {});
+            } finally {
+                resetOrderBtn.disabled = false;
+            }
+        });
     }
 
     const deleteTripBtn = document.getElementById("delete-trip-btn");

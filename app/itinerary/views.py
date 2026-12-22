@@ -22,6 +22,7 @@ from itinerary.services import (
     delete_place,
     move_place,
     preview_place,
+    reset_places_order,
     update_place,
 )
 from itinerary.timezone_utils import TimeAmbiguousError, TimeGapError, TimeOffsetError
@@ -272,6 +273,30 @@ def place_move_api(request, actor_id, trip_id, place_id):
         return api_error(404, "place_not_found", "Место не найдено")
     except PlaceValidationError as exc:
         return api_error(422, "validation", "Проверьте заполнение полей", fields=exc.fields)
+
+
+@protected_endpoint(["POST"])
+def places_reset_order_api(request, actor_id, trip_id):
+    parsed_trip = _parse_uuid(trip_id)
+    if parsed_trip is None:
+        return api_error(404, "trip_not_found", "Поездка не найдена")
+    owner_error = _trip_owner_error(actor_id, parsed_trip)
+    if owner_error is not None:
+        return owner_error
+
+    if request.body:
+        data = json_object(request)
+        if data is None or data != {}:
+            return bad_request()
+
+    try:
+        return execute_idempotent_write(
+            request,
+            actor_id,
+            lambda: (200, reset_places_order(actor_id, parsed_trip)),
+        )
+    except TripNotFound:
+        return api_error(404, "trip_not_found", "Поездка не найдена")
 
 
 @protected_endpoint(["POST"])
