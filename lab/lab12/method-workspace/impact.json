@@ -1,0 +1,86 @@
+{
+  "method_version": "0.6.0",
+  "method_commit": "b1e8e85c71e4cdc05b8097aa3882c33e4cc1fc72",
+  "route": "pipelines/change.md (с усиленным контуром новой пользовательской возможности: синхронизация документов, независимые тесты, красный/зелёный коммиты, независимое ревью)",
+  "answers": [
+    {
+      "question": "1",
+      "answer": "no",
+      "evidence": "Роль Р-2 и цель Ц-1 в docs/vision.md не меняются; действие расширяет существующий сценарий С-3 в docs/product.md."
+    },
+    {
+      "question": "2",
+      "answer": "yes",
+      "evidence": "На экране Э-06 (app/viewer/templates/viewer/trip_detail.html, trip_detail.js) появляется кнопка «По времени» при активном ручном порядке."
+    },
+    {
+      "question": "3",
+      "answer": "yes",
+      "evidence": "Уточняется бизнес-правило БП-3 (docs/vision.md) и добавляется ФТ-34 (docs/spec.md): возврат от ручного порядка маршрута к хронологическому."
+    },
+    {
+      "question": "4",
+      "answer": "yes",
+      "evidence": "В docs/api.md добавляется POST /api/v1/trips/{tripId}/places/reset-order и булево поле manualOrder в TripDetail."
+    },
+    {
+      "question": "5",
+      "answer": "yes",
+      "evidence": "Существующие поля Trip.manual_order и Place.position (docs/data-model.md) получают обратный переход в False и NULL без изменения схемы БД."
+    },
+    {
+      "question": "6",
+      "answer": "yes",
+      "evidence": "Новая изменяющая защищённая операция требует проверки владельца (require_owned_trip), CSRF и Idempotency-Key (НФТ-5, НФТ-6, НФТ-11)."
+    },
+    {
+      "question": "7",
+      "answer": "no",
+      "evidence": "Пороги и условия испытаний НФТ-1..НФТ-14 в docs/spec.md §6 не меняются."
+    },
+    {
+      "question": "8",
+      "answer": "no",
+      "evidence": "Миграции БД, новые зависимости, версии Python/Django/PostgreSQL и схема выкатки не меняются."
+    }
+  ],
+  "files": [
+    "docs/vision.md",
+    "docs/product.md",
+    "docs/spec.md",
+    "docs/api.md",
+    "docs/design.md",
+    "docs/architecture.md",
+    "docs/data-model.md",
+    "docs/testing.md",
+    "docs/completeness-matrix.md",
+    "app/itinerary/services.py",
+    "app/itinerary/views.py",
+    "app/itinerary/urls.py",
+    "app/itinerary/tests/test_reset_order.py",
+    "app/viewer/services.py",
+    "app/viewer/templates/viewer/trip_detail.html",
+    "app/viewer/static/viewer/trip_detail.js",
+    "lab/lab12/report.md",
+    "lab/lab12/method-workspace/request.txt",
+    "lab/lab12/method-workspace/requirements.json",
+    "lab/lab12/method-workspace/impact.json",
+    "lab/lab12/method-workspace/steps.json",
+    "lab/lab12/method-workspace/mode.json",
+    "lab/lab12/method-workspace/environment.json",
+    "lab/lab12/method-workspace/agents-baseline.json",
+    "lab/lab12/method-workspace/conflicts.md",
+    "lab/lab12/method-workspace/evidence.json",
+    "lab/lab12/method-workspace/test-manifest.json",
+    "lab/lab12/method-workspace/orchestration.json",
+    "lab/lab12/method-workspace/checks.json",
+    "lab/lab12/method-workspace/package.md",
+    "lab/lab12/method-workspace/step0-scale-evidence.md",
+    "lab/lab12/method-workspace/stepA-analysis-evidence.md",
+    "lab/lab12/method-workspace/review.md",
+    "lab/lab12/method-workspace/runs/after-a.xml",
+    "lab/lab12/method-workspace/runs/after-e.xml",
+    "lab/lab12/method-workspace/runs/package.xml",
+    "lab/lab12/method-workspace/tests/test_reset_order.py"
+  ]
+}

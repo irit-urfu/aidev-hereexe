@@ -1,0 +1,13 @@
+{
+  "change_type": "new",
+  "red": [
+    {
+      "recorded_by": "orchestrator",
+      "command": "python app/manage.py test itinerary.tests.test_reset_order -v 2 --noinput",
+      "exit_code": 1,
+      "sha": "cfb070c8345df02d0616b21637b3004c78fd35a5",
+      "output": "Ran 6 tests in 4.141s — FAILED (failures=6): test_p01 (AssertionError: None is not True for manualOrder), test_p02..p04 (AssertionError: 405 != 200), test_p05 (AssertionError: 405 != 401), test_p06 (AssertionError: Expected #reset-order-btn button in GET /trips/{tripId}/ HTML)."
+    }
+  ],
+  "after": []
+}

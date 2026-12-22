@@ -1,0 +1,9 @@
+{
+  "mode": "open",
+  "work_mode": "по шагам",
+  "mode_quote": "Открытый режим в учебном репозитории: AGENTS.md и рабочие артефакты ДЗ 12 хранятся в ветке lab12.",
+  "storage_quote": "Артефакты методики хранятся в lab/lab12/method-workspace/ без секретов.",
+  "approved_by": "hereexe",
+  "approved_at": "2026-12-22",
+  "agent_terms": ["claude", "codex", "deepseek", "kimi"]
+}

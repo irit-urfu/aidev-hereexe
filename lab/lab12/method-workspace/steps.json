@@ -1,0 +1,18 @@
+[
+  {
+    "step": "0",
+    "status": "done",
+    "evidence": "step0-scale-evidence.md",
+    "command": "python -m unittest discover -s tests -v",
+    "exit_code": 0,
+    "sha": "cfb070c8345df02d0616b21637b3004c78fd35a5"
+  },
+  {
+    "step": "A",
+    "status": "done",
+    "evidence": "stepA-analysis-evidence.md",
+    "command": "python checks/run.py next lab/lab12/method-workspace --stage after-a --repo . --base cfb070c8345df02d0616b21637b3004c78fd35a5",
+    "exit_code": 0,
+    "sha": "cfb070c8345df02d0616b21637b3004c78fd35a5"
+  }
+]

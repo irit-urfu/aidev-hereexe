@@ -67,6 +67,7 @@
 | Маршрут, ФТ-8, ФТ-12, ФТ-15, ФТ-30–ФТ-33 | `PATCH /trips/{tripId}/places/{id}` | `PlaceInput` | 200 `{id}`; прочитать Э-06 | `404 trip_not_found/place_not_found`, `422 validation/time_gap/time_ambiguous` |
 | Маршрут, ФТ-13 | `DELETE /trips/{tripId}/places/{id}` | без тела, после подтверждения | 200 `{id}`; обновить маршрут | `404 trip_not_found/place_not_found` |
 | Маршрут, ФТ-27 | `POST /trips/{tripId}/places/{id}/move` | `{direction:"up"\|"down"}` | 200 `{id}`; прочитать сохранённый порядок | `404 trip_not_found/place_not_found`, `422 validation` |
+| Маршрут, ФТ-8, ФТ-34 | `POST /trips/{tripId}/places/reset-order` | пустой объект `{}` или пустое тело | 200 `{id}` поездки; прочитать хронологический порядок | `404 trip_not_found`, `400 bad_request` (невалидный JSON или непустой объект) |
 | Финансы, ФТ-8, ФТ-16, ФТ-20–ФТ-22 | `PUT /trips/{tripId}/budget` | `{budgetKop}`; `null` убирает бюджет | 200 `{id}` поездки; прочитать новый итог | `404 trip_not_found`, `422 validation` |
 | Финансы, ФТ-8, ФТ-17, ФТ-20–ФТ-22 | `POST /trips/{tripId}/expenses` | `ExpenseInput` | 201 `{id}`; прочитать новый итог | `404 trip_not_found`, `422 validation` |
 | Финансы, ФТ-8, ФТ-18, ФТ-20–ФТ-22 | `PATCH /trips/{tripId}/expenses/{id}` | `ExpenseInput` | 200 `{id}`; прочитать новый итог | `404 trip_not_found/expense_not_found`, `422 validation` |
@@ -79,7 +80,7 @@
 | Тип | Поля |
 | --- | --- |
 | `TripListItem` | `id, title, startDate, endDate, status, budgetKop, spentKop`. `status` один из `current/upcoming/completed`. Порядок — ФТ-24 и БП-10, при полном совпадении UUID. |
-| `TripDetail` | Все поля `TripListItem`, `description, places: PlaceView[], expenses: ExpenseView[], remainingKop, overKop`. Суммы с одного снимка. Маршрут передаётся в установленном порядке; расходы — по порядку создания с UUID при равенстве. |
+| `TripDetail` | Все поля `TripListItem`, `description, manualOrder, places: PlaceView[], expenses: ExpenseView[], remainingKop, overKop`. Суммы с одного снимка. `manualOrder` — булев флаг активного ручного порядка. Маршрут передаётся в установленном порядке; расходы — по порядку создания с UUID при равенстве. |
 | `PlaceInput` | `title, description?, date, startTime, endTime?, timeZone, startOffsetMinutes?, endOffsetMinutes?`. Последние два поля требуются только для повторяющегося времени или передаются как совпадающие с вычисленным смещением. |
 | `VisitView` | `userStartDate, userStartTime, userEndDate, userEndTime, viewerTz, startOffsetMinutes, endOffsetMinutes`. Даты и время конца `null` у точки; если день в поясе пользователя отличается, отображаются обе даты. |
 | `PlaceView` | `PlaceInput` с нормализованными полями + `id, visit: VisitView, warnings: Warning[]`. `timeZone` местный, `viewerTz` пользовательский. |
