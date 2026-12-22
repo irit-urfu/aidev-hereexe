@@ -1,0 +1,27 @@
+{
+  "task": "lab11",
+  "stage": "package",
+  "passed": true,
+  "checks": [
+    {
+      "name": "request",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "tests",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "sensitive",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "invisible",
+      "passed": true,
+      "errors": []
+    }
+  ]
+}
