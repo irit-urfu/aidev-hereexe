@@ -5,9 +5,10 @@
 - **Проект:** Let's Go (`irit-urfu/aidev-hereexe`, ветка `lab12` от `main` после слияния PR #34, базовый коммит `cfb070c`).
 - **Версия методики:** `0.6.0`, зафиксированный коммит [`b1e8e85c71e4cdc05b8097aa3882c33e4cc1fc72`](https://github.com/Den-box/agent-development-method/tree/b1e8e85c71e4cdc05b8097aa3882c33e4cc1fc72) (не подменялась более новой версией).
 - **Режим размещения и маршрут:** открытый режим (`mode: "open"`), рабочая папка методики в репозитории — [`lab/lab12/method-workspace/`](method-workspace/). Маршрут по 8 вопросам масштаба (`1: no`, `2–6: yes`, `7–8: no` в [`impact.json`](method-workspace/impact.json)) — `pipelines/change.md` с усиленным контуром новой пользовательской возможности (синхронизация документов до кода, изолированные приёмочные тесты, красный/зелёный коммиты, независимое ревью).
-- **Ссылки на PR:**
-  - PR с фичей (`lab12` → `main`): открывается из ветки `lab12` (ссылка указана в описании PR на GitHub).
+- **Ссылки на PR и CI:**
+  - PR с фичей (`lab12` → `main`): https://github.com/irit-urfu/aidev-hereexe/pull/36
   - PR с обратной связью в `Den-box/agent-development-method`: https://github.com/Den-box/agent-development-method/pull/17
+  - GitHub Actions CI на PR #36 (PostgreSQL 17, `pass`): [checks (3.13)](https://github.com/irit-urfu/aidev-hereexe/actions/runs/51157129163/job/157992498270), [checks (3.14)](https://github.com/irit-urfu/aidev-hereexe/actions/runs/51157129163/job/157992497531)
 
 ### Постановка одной небольшой фичи (ФТ-34)
 
@@ -62,7 +63,7 @@
   - `python -m unittest discover -s tests -v`: **11/11 OK** (код `0`).
   - `python app/manage.py check` и `makemigrations --check --dry-run`: без замечаний и новых миграций (код `0`).
   - `python app/manage.py test itinerary.tests.test_reset_order -v 2 --noinput`: **6/6 OK** (код `0`).
-  - Полный прогон `python app/manage.py test config users saving trips itinerary finance viewer -v 2 --noinput`: **89/90 OK** локально (единственное падение — `test_session_round_trips_on_postgresql_17`: `18 != 17` из-за локальной PostgreSQL 18; целевая PostgreSQL 17 проверяется в GitHub Actions CI).
+  - Полный прогон `python app/manage.py test config users saving trips itinerary finance viewer -v 2 --noinput`: **89/90 OK** локально (единственное падение — `test_session_round_trips_on_postgresql_17`: `18 != 17` из-за локальной PostgreSQL 18); в GitHub Actions CI на PostgreSQL 17 ([Python 3.13](https://github.com/irit-urfu/aidev-hereexe/actions/runs/51157129163/job/157992498270), [Python 3.14](https://github.com/irit-urfu/aidev-hereexe/actions/runs/51157129163/job/157992497531)) все **90/90** Django-тестов и **11/11** модульных тестов прошли (`pass`).
 - **Независимое ревью (отдельная read-only сессия, [`review.md`](method-workspace/review.md)) и коммит исправлений (`288603f`):**
   - **Major (принято и исправлено):** обновлена версия кеш-бастинга `trip_detail.js?v=6` → `?v=7` в `trip_detail.html`.
   - **Minor #3 (принято и исправлено):** кнопка «Повторить» в `#detail-status` теперь также блокирует `#reset-order-btn` на время повторного запроса (`triggerResetOrder(key)`).
@@ -111,8 +112,8 @@
 
 ### Непроверенное
 - Ручной клик по кнопке «По времени» в живом браузере (проверены HTML, JS и интеграционные тесты API).
-- Прогон на PostgreSQL 17 локально (передан на проверку в GitHub Actions CI на PR `lab12` → `main`).
 - Нагрузочные замеры `НФТ-1`, `НФТ-2`, `НФТ-8` и внешний HTTPS/HSTS (вне локального стенда).
+- *(PostgreSQL 17, не доступная локально из-за Docker Desktop, проверена в GitHub Actions CI на PR #36: `checks (3.13)` и `checks (3.14)` — `pass`.)*
 
 ### Время и расход
 - **Настенное время работы агента (без времени ожидания ответов человека):** ~25 минут (исследование, масштаб, синхронизация документов, изолированные тесты, реализация, прогоны на PostgreSQL, независимое ревью, исправления, патч для PR в методику и отчёт).
