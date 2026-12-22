@@ -57,4 +57,4 @@
 | ФТ-31 | С-3 / Маршрут (конец позже начала) | T-011, T-012 | `app/itinerary/services.py` | `app/itinerary/tests/test_places_create.py` | не реализовано | готово |
 | ФТ-32 | С-3 / Маршрут (местный часовой пояс IANA) | T-011, T-012 | `app/itinerary/timezone_utils.py` | `app/itinerary/tests/test_places_create.py` | не реализовано | готово |
 | ФТ-33 | С-3 / Маршрут (двойное время и DST) | T-011, T-012 | `app/itinerary/timezone_utils.py`, `place_form.js` | `app/itinerary/tests/test_places_create.py`, `test_mvp_regressions.py`, Chrome E2E | не реализовано | готово |
-| ФТ-34 | С-3г / Маршрут (сброс ручного порядка к хронологическому, пост-MVP ДЗ 12) | ДЗ 12 | `app/itinerary/`, `app/viewer/` | `app/itinerary/tests/test_reset_order.py` | не реализовано | в работе |
+| ФТ-34 | С-3г / Маршрут (сброс ручного порядка к хронологическому, пост-MVP ДЗ 12) | ДЗ 12 | `app/itinerary/`, `app/viewer/` | `app/itinerary/tests/test_reset_order.py` | не реализовано | готово |
