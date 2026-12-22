@@ -1,0 +1,74 @@
+{
+  "task": "method-workspace",
+  "stage": "after-e",
+  "attempt": 1,
+  "passed": false,
+  "checks": [
+    {
+      "name": "tests",
+      "passed": true,
+      "skipped": false,
+      "errors": []
+    },
+    {
+      "name": "steps",
+      "passed": true,
+      "skipped": false,
+      "errors": []
+    },
+    {
+      "name": "sensitive",
+      "passed": false,
+      "skipped": false,
+      "errors": [
+        "tests\\test_reset_order.py:20:email",
+        "tests\\test_reset_order.py:21:секрет",
+        "tests\\test_reset_order.py:24:email",
+        "tests\\test_reset_order.py:25:секрет",
+        "tests\\test_reset_order.py:52:секрет",
+        "tests\\test_reset_order.py:64:секрет",
+        "tests\\test_reset_order.py:219:секрет",
+        "tests\\test_reset_order.py:240:секрет",
+        "tests\\test_reset_order.py:260:секрет",
+        "diff:28:email",
+        "diff:29:секрет",
+        "diff:32:email",
+        "diff:33:секрет",
+        "diff:60:секрет",
+        "diff:72:секрет",
+        "diff:227:секрет",
+        "diff:248:секрет",
+        "diff:268:секрет",
+        "diff:772:email",
+        "diff:773:секрет",
+        "diff:776:email",
+        "diff:777:секрет",
+        "diff:804:секрет",
+        "diff:816:секрет",
+        "diff:971:секрет",
+        "diff:992:секрет",
+        "diff:1012:секрет"
+      ]
+    },
+    {
+      "name": "invisible",
+      "passed": false,
+      "skipped": false,
+      "errors": [
+        "Diff содержит признак агента"
+      ]
+    },
+    {
+      "name": "impact",
+      "passed": false,
+      "skipped": false,
+      "errors": [
+        "Файл не назван в карте влияния: lab/lab12/method-workspace/runs/after-a.json",
+        "Файл не назван в карте влияния: lab/lab12/method-workspace/storage.json"
+      ]
+    }
+  ],
+  "instruments": {
+    "sensitive": "patterns"
+  }
+}

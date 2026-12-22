@@ -87,6 +87,7 @@
                 <div class="terminal-card__header">
                     <h2 id="route-heading">Маршрут</h2>
                     <div class="terminal-card__actions">
+                        <button class="secondary-button btn-xs" id="reset-order-btn" type="button" hidden>По времени</button>
                         <a class="secondary-button btn-xs" href="/trips/{{ trip.pk }}/places/new/">+ Добавить место</a>
                     </div>
                 </div>
@@ -135,5 +136,5 @@
     {% include "users/footer.html" %}
 </div>
 <script type="module" src="{% static 'users/access.js' %}?v=6"></script>
-<script type="module" src="{% static 'viewer/trip_detail.js' %}?v=6"></script>
+<script type="module" src="{% static 'viewer/trip_detail.js' %}?v=7"></script>
 {% endblock %}

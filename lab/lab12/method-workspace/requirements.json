@@ -1,0 +1,34 @@
+[
+  {
+    "id": "Т-1",
+    "source": "Добавить возможность сброса ручного порядка мест маршрута обратно к хронологическому порядку в поездке.",
+    "criterion": "POST /api/v1/trips/{tripId}/places/reset-order атомарно устанавливает Trip.manual_order=False и Place.position=None для всех мест поездки и возвращает 200 {\"id\": \"<tripId>\"}.",
+    "result": "",
+    "restored": true,
+    "approved_by": "hereexe"
+  },
+  {
+    "id": "Т-2",
+    "source": "На странице поездки Э-06 при активном ручном порядке должна отображаться кнопка возврата к хронологическому порядку.",
+    "criterion": "GET /api/v1/trips/{tripId}?viewerTz=... возвращает manualOrder: true|false; кнопка «По времени» на Э-06 видима только при manualOrder=true и вызывает сброс с обновлением маршрута и повтором при ошибке.",
+    "result": "",
+    "restored": true,
+    "approved_by": "hereexe"
+  },
+  {
+    "id": "Т-3",
+    "source": "Операция должна проверять авторизацию, CSRF, владельца поездки и идемпотентность через Idempotency-Key.",
+    "criterion": "Без сессии — 401 auth_required; без CSRF — 403 csrf_failed; чужая или несуществующая поездка — 404 trip_not_found; без Idempotency-Key или с невалидным телом — 400 bad_request; повтор с тем же ключом возвращает прежнюю квитанцию, конфликт ключа — 409 key_reused.",
+    "result": "",
+    "restored": true,
+    "approved_by": "hereexe"
+  },
+  {
+    "id": "Т-4",
+    "source": "После сброса места должны отображаться в хронологическом порядке, а новые места должны добавляться без ручной позиции.",
+    "criterion": "После сброса GET /api/v1/trips/{tripId} возвращает manualOrder=false и места по start_at_utc ASC, русскому алфавиту названия и UUID; последующее POST /places создаёт место с position=None в хронологической позиции.",
+    "result": "",
+    "restored": true,
+    "approved_by": "hereexe"
+  }
+]

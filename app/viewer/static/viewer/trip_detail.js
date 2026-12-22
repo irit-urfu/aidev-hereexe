@@ -48,6 +48,7 @@ if (root) {
 
     const detailStatus = document.getElementById("detail-status");
     const detailLoading = document.getElementById("detail-loading");
+    const resetOrderBtn = document.getElementById("reset-order-btn");
     const actionDialog = document.getElementById("action-dialog");
     const actionDialogTitle = document.getElementById("action-dialog-title");
     const actionDialogText = document.getElementById("action-dialog-text");
@@ -560,6 +561,9 @@ if (root) {
                 overBanner.textContent = "";
             }
             allExpenses = detail.expenses || [];
+            if (resetOrderBtn) {
+                resetOrderBtn.hidden = !Boolean(detail.manualOrder);
+            }
             renderPlaces(detail.places);
             renderExpenses(allExpenses);
         } catch {
@@ -569,6 +573,42 @@ if (root) {
                 detailLoading.hidden = true;
             }
         }
+    }
+
+    if (resetOrderBtn) {
+        const triggerResetOrder = async (existingKey = null) => {
+            resetOrderBtn.disabled = true;
+            if (detailStatus) {
+                detailStatus.hidden = true;
+                detailStatus.textContent = "";
+            }
+            const key = existingKey || generateIdempotencyKey();
+            const retry = () => triggerResetOrder(key);
+            try {
+                const resp = await fetch(`/api/v1/trips/${tripId}/places/reset-order`, {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": getCsrfToken(),
+                        "Idempotency-Key": key,
+                    },
+                    body: JSON.stringify({}),
+                });
+                if (resp.ok) {
+                    await loadDetail();
+                } else {
+                    showStatusError("Не удалось выполнить действие. Повторите попытку", retry);
+                }
+            } catch {
+                showStatusError("Результат сохранения неизвестен. Повторите запрос", retry);
+            } finally {
+                resetOrderBtn.disabled = false;
+            }
+        };
+        resetOrderBtn.addEventListener("click", () => {
+            triggerResetOrder();
+        });
     }
 
     const deleteTripBtn = document.getElementById("delete-trip-btn");

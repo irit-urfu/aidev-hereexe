@@ -1,0 +1,38 @@
+{
+  "change_type": "new",
+  "red": [
+    {
+      "recorded_by": "orchestrator",
+      "command": "python app/manage.py test itinerary.tests.test_reset_order -v 2 --noinput",
+      "exit_code": 1,
+      "sha": "cfb070c8345df02d0616b21637b3004c78fd35a5",
+      "output": "Ran 6 tests in 4.141s — FAILED (failures=6): test_p01 (AssertionError: None is not True for manualOrder), test_p02..p04 (AssertionError: 405 != 200), test_p05 (AssertionError: 405 != 401), test_p06 (AssertionError: Expected #reset-order-btn button in GET /trips/{tripId}/ HTML)."
+    }
+  ],
+  "after": [
+    {
+      "recorded_by": "orchestrator",
+      "command": "python -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "output": "Ran 11 tests in 0.001s — OK"
+    },
+    {
+      "recorded_by": "orchestrator",
+      "command": "python app/manage.py check && python app/manage.py makemigrations --check --dry-run",
+      "exit_code": 0,
+      "output": "System check identified no issues (0 silenced). No changes detected."
+    },
+    {
+      "recorded_by": "orchestrator",
+      "command": "python app/manage.py test itinerary.tests.test_reset_order -v 2 --noinput",
+      "exit_code": 0,
+      "output": "Ran 6 tests — OK (all П-01..П-06 passed)."
+    },
+    {
+      "recorded_by": "orchestrator",
+      "command": "python app/manage.py test config users saving trips itinerary finance viewer -v 2 --noinput",
+      "exit_code": 1,
+      "output": "Ran 90 tests in 55.379s — 89 OK, 1 FAIL locally: test_session_round_trips_on_postgresql_17 (18 != 17 on local PostgreSQL 18; target PostgreSQL 17 is verified in GitHub Actions CI)."
+    }
+  ]
+}
