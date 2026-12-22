@@ -576,13 +576,38 @@ if (root) {
     }
 
     if (resetOrderBtn) {
-        resetOrderBtn.addEventListener("click", async () => {
+        const triggerResetOrder = async (existingKey = null) => {
             resetOrderBtn.disabled = true;
+            if (detailStatus) {
+                detailStatus.hidden = true;
+                detailStatus.textContent = "";
+            }
+            const key = existingKey || generateIdempotencyKey();
+            const retry = () => triggerResetOrder(key);
             try {
-                await sendAction(`/api/v1/trips/${tripId}/places/reset-order`, "POST", {});
+                const resp = await fetch(`/api/v1/trips/${tripId}/places/reset-order`, {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": getCsrfToken(),
+                        "Idempotency-Key": key,
+                    },
+                    body: JSON.stringify({}),
+                });
+                if (resp.ok) {
+                    await loadDetail();
+                } else {
+                    showStatusError("Не удалось выполнить действие. Повторите попытку", retry);
+                }
+            } catch {
+                showStatusError("Результат сохранения неизвестен. Повторите запрос", retry);
             } finally {
                 resetOrderBtn.disabled = false;
             }
+        };
+        resetOrderBtn.addEventListener("click", () => {
+            triggerResetOrder();
         });
     }
 
